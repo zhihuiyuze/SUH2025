@@ -1,0 +1,84 @@
+{
+  "dataset_info": {
+    "name": "Abu Dhabi Landsat Time Series Dataset",
+    "description": "Abu Dhabi, 2013-2025",
+    "source": "Landsat 8/9 Surface Reflectance Collection 2",
+    "processing": "Google Earth Engine",
+    "resolution": "30m",
+    "bands_count": 7,
+    "area": "Abu Dhabi city center (54.3-54.5°E, 24.4-24.6°N)"
+  },
+  "file_format": {
+    "type": "NumPy array (.npy)",
+    "dtype": "float32",
+    "shape": "(7, height, width)",
+    "file_naming": "YYYYMMDD_B2_TO_B10.npy"
+  },
+  "bands": {
+    "0": {
+      "name": "Blue",
+      "landsat_band": "SR_B2",
+      "wavelength": "0.45-0.51 μm",
+      "resolution": "30m",
+      "description": "Blue light - soil/vegetation distinction"
+    },
+    "1": {
+      "name": "Green",
+      "landsat_band": "SR_B3",
+      "wavelength": "0.53-0.59 μm",
+      "resolution": "30m",
+      "description": "Green light - vegetation vigor"
+    },
+    "2": {
+      "name": "Red",
+      "landsat_band": "SR_B4",
+      "wavelength": "0.64-0.67 μm",
+      "resolution": "30m",
+      "description": "Red light - vegetation discrimination"
+    },
+    "3": {
+      "name": "Near Infrared",
+      "landsat_band": "SR_B5",
+      "wavelength": "0.85-0.88 μm",
+      "resolution": "30m",
+      "description": "Near infrared - biomass content"
+    },
+    "4": {
+      "name": "SWIR 1",
+      "landsat_band": "SR_B6",
+      "wavelength": "1.57-1.65 μm",
+      "resolution": "30m",
+      "description": "Short wave infrared"
+    },
+    "5": {
+      "name": "SWIR 2",
+      "landsat_band": "SR_B7",
+      "wavelength": "2.11-2.29 μm",
+      "resolution": "30m",
+      "description": "Short wave infrared"
+    },
+    "6": {
+      "name": "Thermal Infrared",
+      "landsat_band": "ST_B10",
+      "wavelength": "10.6-11.19 μm",
+      "resolution": "100m to 30m",
+      "description": "Surface temperature (resampled from 100m to 30m)"
+    }
+  },
+  "common_indices":{
+    "NDVI": {
+      "formula": "(NIR - Red Light) / (NIR + Red Light)",
+      "range": "-1 to 1",
+      "interpretation": ">0.3 = dense vegetation, <0.2 = urban/bare soil"
+    },
+    "NDBI": {
+      "formula": "(SWIR1 - NIR) / (SWIR1 + NIR)",
+      "range": "-1 to 1",
+      "interpretation": ">0 = built-up areas"
+    },
+    "LST": {
+      "formula": "Direct from thermal band",
+      "units": "Kelvin"
+    }
+  }
+}
